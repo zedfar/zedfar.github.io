@@ -290,29 +290,82 @@ h1, h2, h3, .mono { font-family: 'Fira Code', monospace; }
   margin-bottom: 1.2rem;
 }
 
-.mind-stack { list-style: none; padding: 0; margin: 0; }
+.mind-stack { list-style: none; padding: 0 0.4rem; margin: 0; }
 
+/* Each principle is one layer of the stack, like the favicon's slabs */
 .mind-layer {
   position: relative;
-  padding: 0 0 1.1rem 1rem;
-  margin-bottom: 1.1rem;
-  border-left: 2px solid rgba(180, 0, 255, 0.35);
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+  isolation: isolate;
+  padding: 0.85rem 1rem 0.85rem 1.3rem;
+  margin-bottom: 0.75rem;
+  outline: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.mind-layer:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.mind-layer:hover { border-left-color: var(--wire-purple); }
+.mind-layer:last-child { margin-bottom: 0; }
+.mind-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--c-rgb), 0.28);
+  border-left: 3px solid var(--c);
+  background: linear-gradient(90deg, rgba(var(--c-rgb), 0.14), rgba(255, 255, 255, 0.02) 65%);
+  box-shadow: 0 6px 0 -2px rgba(var(--c-rgb), 0.16), 0 10px 24px rgba(0, 0, 0, 0.35);
+  transform: skewX(-8deg);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+}
+.mind-layer:nth-child(1) { --c: #00e5ff; --c-rgb: 0, 229, 255;   --i: 0; }
+.mind-layer:nth-child(2) { --c: #3fb0ff; --c-rgb: 63, 176, 255;  --i: 1; }
+.mind-layer:nth-child(3) { --c: #7a73ff; --c-rgb: 122, 115, 255; --i: 2; }
+.mind-layer:nth-child(4) { --c: #b400ff; --c-rgb: 180, 0, 255;   --i: 3; }
+.mind-layer:nth-child(5) { --c: #e0008a; --c-rgb: 224, 0, 138;   --i: 4; }
+.mind-layer:nth-child(6) { --c: #ff0055; --c-rgb: 255, 0, 85;    --i: 5; }
 
-.mind-layer .tech-label { display: block; margin-bottom: 0.35rem; }
-.mind-index { color: var(--wire-cyan); margin-right: 0.25rem; }
+.mind-layer .tech-label { display: block; margin-bottom: 0.35rem; color: #fff; }
+.mind-index {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  margin-right: 0.5rem;
+  background: var(--c);
+  color: #050508;
+  font-weight: 600;
+  transform: skewX(-8deg);
+}
 
 .mind-line {
-  color: var(--text-main);
+  color: #c3cad3;
   font-size: 0.88rem;
   line-height: 1.5;
-  margin-bottom: 0.6rem;
+  transition: color 0.3s ease;
 }
 
-.mind-layer .pill { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
+/* Hover, tap or keyboard focus lifts a layer off the stack */
+@media (hover: hover) {
+  .mind-layer:hover { transform: translate(6px, -4px); }
+  .mind-layer:hover::before {
+    border-color: rgba(var(--c-rgb), 0.6);
+    background: linear-gradient(90deg, rgba(var(--c-rgb), 0.24), rgba(255, 255, 255, 0.03) 70%);
+    box-shadow: 0 12px 0 -3px rgba(var(--c-rgb), 0.22), 0 18px 34px rgba(var(--c-rgb), 0.18);
+  }
+  .mind-layer:hover .mind-line { color: #fff; }
+}
+.mind-layer:focus-visible, .tap-lift:focus { transform: translate(6px, -4px); }
+.mind-layer:focus-visible::before, .tap-lift:focus::before {
+  border-color: rgba(var(--c-rgb), 0.6);
+  box-shadow: 0 12px 0 -3px rgba(var(--c-rgb), 0.22), 0 18px 34px rgba(var(--c-rgb), 0.18);
+}
+.mind-layer:focus-visible .mind-line, .tap-lift:focus .mind-line { color: #fff; }
+
+/* Layers drop in one by one and stack up from the bottom */
+@keyframes layer-drop {
+  from { opacity: 0; transform: translateY(-28px) scale(0.97); }
+}
+.mind-stack.anim:not(.is-in) .mind-layer { opacity: 0; }
+.mind-stack.anim.is-in .mind-layer {
+  animation: layer-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc((5 - var(--i)) * 110ms);
+}
 
 /* Selected work */
 .work-card {
@@ -333,69 +386,182 @@ h1, h2, h3, .mono { font-family: 'Fira Code', monospace; }
 }
 
 
-/* Build flow */
+/* Build flow: a pipeline of five connected stages */
 .flow {
+  --gap: 1rem;
+  --dot: 38px;
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.8rem;
-  counter-reset: flow;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
 }
+.flow-stage:nth-child(1) { --c: #00e5ff; --c-rgb: 0, 229, 255;   --c2: #5a72ff; --i: 0; }
+.flow-stage:nth-child(2) { --c: #5a72ff; --c-rgb: 90, 114, 255;  --c2: #b400ff; --i: 1; }
+.flow-stage:nth-child(3) { --c: #b400ff; --c-rgb: 180, 0, 255;   --c2: #d9007a; --i: 2; }
+.flow-stage:nth-child(4) { --c: #d9007a; --c-rgb: 217, 0, 122;   --c2: #ff0055; --i: 3; }
+.flow-stage:nth-child(5) { --c: #ff0055; --c-rgb: 255, 0, 85;    --c2: #ff0055; --i: 4; }
+
 .flow-stage {
   position: relative;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-top: 2px solid var(--wire-cyan);
-  border-radius: 8px;
-  padding: 0.9rem 0.85rem;
-  display: flex;
-  flex-direction: column;
+  text-align: center;
+  min-width: 0;
 }
-.flow-stage:nth-child(2) { border-top-color: #5a72ff; }
-.flow-stage:nth-child(3) { border-top-color: var(--wire-purple); }
-.flow-stage:nth-child(4) { border-top-color: #d9007a; }
-.flow-stage:nth-child(5) { border-top-color: var(--wire-pink); }
+
+/* The wire from this stage's node to the next one */
+.flow-stage:not(:last-child)::before,
 .flow-stage:not(:last-child)::after {
   content: '';
   position: absolute;
-  right: -0.65rem; top: 50%;
-  width: 0.5rem; height: 0.5rem;
-  border-top: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-right: 1.5px solid rgba(255, 255, 255, 0.35);
-  transform: translateY(-50%) rotate(45deg);
+  top: calc(var(--dot) / 2 - 1px);
+  left: calc(50% + var(--dot) / 2);
+  width: calc(100% + var(--gap) - var(--dot));
+  height: 2px;
+  border-radius: 2px;
 }
-.flow-index {
+.flow-stage:not(:last-child)::before { background: rgba(255, 255, 255, 0.08); }
+.flow-stage:not(:last-child)::after {
+  background: linear-gradient(90deg, var(--c), var(--c2));
+  box-shadow: 0 0 8px rgba(var(--c-rgb), 0.6);
+  transform-origin: left center;
+}
+
+.flow-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: #0b0b10;
+  border: 2px solid var(--c);
+  color: var(--c);
   font-family: 'Fira Code', monospace;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(var(--c-rgb), 0.45), inset 0 0 8px rgba(var(--c-rgb), 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
 .flow-stage h4 {
   font-family: 'Fira Code', monospace;
   color: #fff;
   font-size: 0.85rem;
   margin-bottom: 0.4rem;
+  transition: color 0.3s ease;
 }
 .flow-stage p {
   color: var(--text-muted);
   font-size: 0.78rem;
   line-height: 1.5;
-  flex: 1;
 }
 .flow-hint {
-  margin-top: 0.7rem;
+  display: block;
+  margin-top: 0.6rem;
   font-family: 'Fira Code', monospace;
   font-size: 0.62rem;
   color: var(--text-muted);
   opacity: 0.6;
 }
 
-@media (max-width: 900px) {
-  .flow { grid-template-columns: 1fr; }
-  .flow-stage:not(:last-child)::after {
-    right: auto; left: 50%; top: auto; bottom: -0.65rem;
-    transform: translateX(-50%) rotate(135deg);
+@media (hover: hover) {
+  .flow-stage:hover .flow-dot {
+    transform: scale(1.12);
+    box-shadow: 0 0 24px rgba(var(--c-rgb), 0.75), inset 0 0 10px rgba(var(--c-rgb), 0.35);
   }
+  .flow-stage:hover h4 { color: var(--c); }
+}
+
+/* On scroll: each node lights up in turn and the wire draws itself to the next */
+@keyframes flow-dot-on {
+  from {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-muted);
+    box-shadow: none;
+    transform: scale(0.85);
+  }
+}
+@keyframes flow-text-in {
+  from { opacity: 0.2; transform: translateY(6px); }
+}
+@keyframes flow-draw-x { from { transform: scaleX(0); } }
+@keyframes flow-draw-y { from { transform: scaleY(0); } }
+@keyframes flow-pulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(var(--c-rgb), 0.45), inset 0 0 8px rgba(var(--c-rgb), 0.25); }
+  50%      { box-shadow: 0 0 26px rgba(var(--c-rgb), 0.8),  inset 0 0 10px rgba(var(--c-rgb), 0.4); }
+}
+
+.flow.anim:not(.is-in) .flow-dot {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+.flow.anim:not(.is-in) .flow-body { opacity: 0.2; }
+.flow.anim:not(.is-in) .flow-stage::after { visibility: hidden; }
+
+.flow.anim.is-in .flow-dot {
+  animation:
+    flow-dot-on 0.45s ease-out backwards,
+    flow-pulse 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 450ms), calc(2.4s + var(--i) * 450ms);
+}
+.flow.anim.is-in .flow-body {
+  animation: flow-text-in 0.5s ease-out backwards;
+  animation-delay: calc(var(--i) * 450ms);
+}
+.flow.anim.is-in .flow-stage::after {
+  animation: flow-draw-x 0.32s linear backwards;
+  animation-delay: calc(var(--i) * 450ms + 150ms);
+}
+
+/* Tablet and phone: the pipeline runs top to bottom */
+@media (max-width: 860px) {
+  .flow { grid-template-columns: 1fr; }
+  .flow-stage {
+    display: grid;
+    grid-template-columns: var(--dot) minmax(0, 1fr);
+    column-gap: 1rem;
+    text-align: left;
+    padding-bottom: 1.4rem;
+  }
+  .flow-stage:last-child { padding-bottom: 0; }
+  .flow-dot { margin: 0; }
+  .flow-stage h4 { margin-top: 0.55rem; }
+  .flow-stage:not(:last-child)::before,
+  .flow-stage:not(:last-child)::after {
+    top: var(--dot);
+    left: calc(var(--dot) / 2 - 1px);
+    width: 2px;
+    height: calc(100% - var(--dot));
+  }
+  .flow-stage:not(:last-child)::after {
+    background: linear-gradient(180deg, var(--c), var(--c2));
+    transform-origin: center top;
+  }
+  .flow.anim.is-in .flow-stage::after { animation-name: flow-draw-y; }
+}
+
+/* Small phones: tighter spacing across the whole page */
+@media (max-width: 600px) {
+  .layout-container { padding: 8vh 14px 10vh; gap: 8vh; }
+  .node-body { padding: 1.25rem; }
+  .node-header { padding: 0.55rem 0.9rem; }
+  .node-title { font-size: 1.75rem; }
+  .mind-stack { padding: 0 0.25rem; }
+  .mind-layer { padding: 0.8rem 0.85rem 0.8rem 1.15rem; }
+  .mind-layer::before { transform: skewX(-5deg); }
+}
+
+/* Motion off: show everything in its final state, no movement */
+@media (prefers-reduced-motion: reduce) {
+  .node { opacity: 1; transform: none; transition: none; }
+  .mind-layer, .mind-layer::before, .flow-dot, .flow-body,
+  .flow-stage::before, .flow-stage::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mind-layer:hover, .mind-layer:focus-visible, .tap-lift:focus { transform: none; }
 }

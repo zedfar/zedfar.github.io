@@ -29,3 +29,34 @@ export function initScrollReveal(): void {
     observer.observe(node)
   })
 }
+
+// Mind Stack layers stack up, and the Build Flow pipeline lights up,
+// once each list scrolls into view. With reduced motion (or no JS)
+// the lists simply show in their final state.
+export function initSectionMotion(): void {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const lists = document.querySelectorAll<HTMLElement>('.mind-stack, .flow')
+  if (reduce || !('IntersectionObserver' in window)) return
+
+  // On touch screens, a tap on a layer lifts it (keyboard focus does this everywhere)
+  if (window.matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('.mind-layer').forEach((el) => el.classList.add('tap-lift'))
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in')
+          observer.unobserve(entry.target)
+        }
+      }
+    },
+    { threshold: 0.3 }
+  )
+
+  lists.forEach((list) => {
+    list.classList.add('anim')
+    observer.observe(list)
+  })
+}
