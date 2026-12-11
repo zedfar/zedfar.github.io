@@ -115,37 +115,31 @@
         </div>
         <div class="node-body">
           <h3 class="mono" style="color:#fff;margin-bottom:0.4rem;font-size:1.1rem;">// Mind Stack</h3>
-          <p class="mind-intro">How I work, read from what my repos actually do. Tools change; these layers stay.</p>
+          <p class="mind-intro">How I think, read from what my repos actually do. No tools here: these stay when the tools change.</p>
           <ol class="mind-stack">
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">01</span> Prototype, then promote</span>
               <p class="mind-line">Try an idea in a throwaway sandbox first, then carry only what survives into the product, one unit per release.</p>
-              <div class="pill-container"><span class="pill">R&amp;D sandboxes</span><span class="pill">Vite</span><span class="pill">Astro</span></div>
             </li>
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">02</span> Ship the vertical slice</span>
               <p class="mind-line">Finish one thin path end to end (API, web, mobile, deploy) before going wide.</p>
-              <div class="pill-container"><span class="pill">React</span><span class="pill">Angular</span><span class="pill">React Native</span><span class="pill">FastAPI</span><span class="pill">NestJS</span><span class="pill">Docker</span></div>
             </li>
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">03</span> Scaffold for agents</span>
               <p class="mind-line">Write the conventions down so an AI agent can build on the boilerplate without guessing.</p>
-              <div class="pill-container"><span class="pill">AI_GUIDE.md</span><span class="pill">CLAUDE.md</span><span class="pill">LLM APIs</span><span class="pill">LangGraph + RAG</span></div>
             </li>
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">04</span> One state, one insight</span>
               <p class="mind-line">Make data and space readable: each view changes one thing and says one thing.</p>
-              <div class="pill-container"><span class="pill">D3.js</span><span class="pill">ECharts</span><span class="pill">SVG maps</span><span class="pill">Three.js</span></div>
             </li>
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">05</span> Verify honestly</span>
               <p class="mind-line">Let tests, strict types and changelogs carry the claims, and say where a feature stops.</p>
-              <div class="pill-container"><span class="pill">TypeScript strict</span><span class="pill">Vitest</span><span class="pill">Playwright</span><span class="pill">CI</span></div>
             </li>
             <li class="mind-layer">
               <span class="tech-label"><span class="mind-index">06</span> Teach what I learn</span>
               <p class="mind-line">Turn what I learn into free, bilingual learning paths in Bahasa Indonesia.</p>
-              <div class="pill-container"><span class="pill">Astro</span><span class="pill">i18n</span><span class="pill">Open source</span></div>
             </li>
           </ol>
         </div>
@@ -154,9 +148,56 @@
     </div>
 
     <div class="row single">
+      <div class="node large" id="node-flow">
+        <div id="port-flow-in-1" class="port port-in left-port port-glow-cyan"></div>
+        <div id="port-flow-in-2" class="port port-in right-port port-glow-purple"></div>
+        <div class="node-header">
+          <div class="dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+          <span>pipeline.build()</span>
+        </div>
+        <div class="node-body">
+          <h3 class="mono" style="color:#fff;margin-bottom:0.4rem;font-size:1.1rem;">// Build Flow</h3>
+          <p class="mind-intro">How an idea becomes something live, from the screen people touch to the checks that keep it honest.</p>
+          <ol class="flow">
+            <li class="flow-stage">
+              <span class="flow-index">01</span>
+              <h4>Interface</h4>
+              <p>Start from what people touch: web, mobile and data views that someone can try on day one.</p>
+              <span class="flow-hint">React · React Native · D3</span>
+            </li>
+            <li class="flow-stage">
+              <span class="flow-index">02</span>
+              <h4>System</h4>
+              <p>Give it a clean backbone: clear APIs, auth and data models that other apps can lean on.</p>
+              <span class="flow-hint">FastAPI · NestJS · PostgreSQL</span>
+            </li>
+            <li class="flow-stage">
+              <span class="flow-index">03</span>
+              <h4>Intelligence</h4>
+              <p>Add AI where it earns its place: agents that retrieve, reason and follow conventions written for them.</p>
+              <span class="flow-hint">LangGraph · RAG · agent guides</span>
+            </li>
+            <li class="flow-stage">
+              <span class="flow-index">04</span>
+              <h4>Ship</h4>
+              <p>Put it live early and keep it live: containers, CI and deploys that run on every merge.</p>
+              <span class="flow-hint">Docker · GitHub Actions · Vercel</span>
+            </li>
+            <li class="flow-stage">
+              <span class="flow-index">05</span>
+              <h4>Guard</h4>
+              <p>Prove it before claiming it: tests, strict types and careful auth on every change.</p>
+              <span class="flow-hint">Vitest · Playwright · JWT</span>
+            </li>
+          </ol>
+        </div>
+        <div id="port-flow-out" class="port port-out port-glow-pink"></div>
+      </div>
+    </div>
+
+    <div class="row single">
       <div class="node large" id="node-builds">
-        <div id="port-builds-in-1" class="port port-in left-port port-glow-cyan"></div>
-        <div id="port-builds-in-2" class="port port-in right-port port-glow-purple"></div>
+        <div id="port-builds-in" class="port port-in port-glow-pink"></div>
         <div class="node-header">
           <div class="dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
           <span>render.products()</span>
