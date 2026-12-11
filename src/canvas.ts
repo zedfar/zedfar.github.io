@@ -22,9 +22,10 @@ interface Point {
 const CONNECTION_MAP: Connection[] = [
   { from: 'port-hero-out',   to: 'port-about-in',   color: '#00e5ff', offset: 0.1 },
   { from: 'port-hero-out',   to: 'port-stack-in',   color: '#b400ff', offset: 0.6 },
-  { from: 'port-about-out',  to: 'port-builds-in-1', color: '#00e5ff', offset: 0.3 },
-  { from: 'port-stack-out',  to: 'port-builds-in-2', color: '#b400ff', offset: 0.8 },
-  { from: 'port-builds-out', to: 'port-contact-in',  color: '#ff0055', offset: 0.2 },
+  { from: 'port-about-out',  to: 'port-flow-in-1',  color: '#00e5ff', offset: 0.3 },
+  { from: 'port-stack-out',  to: 'port-flow-in-2',  color: '#b400ff', offset: 0.8 },
+  { from: 'port-flow-out',   to: 'port-builds-in',  color: '#ff0055', offset: 0.4 },
+  { from: 'port-builds-out', to: 'port-contact-in', color: '#ff0055', offset: 0.2 },
 ]
 
 let canvas: HTMLCanvasElement
