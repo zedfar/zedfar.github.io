@@ -82,6 +82,7 @@ body {
 
 .row.split {
   justify-content: space-between;
+  align-items: flex-start; /* each card keeps its own height, no empty space under Who I Am */
   max-width: 1100px;
 }
 
