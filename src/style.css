@@ -318,7 +318,6 @@ h1, h2, h3, .mono { font-family: 'Fira Code', monospace; }
 .work-card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
   border-top: 2px solid var(--accent, var(--wire-cyan));
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -332,10 +331,4 @@ h1, h2, h3, .mono { font-family: 'Fira Code', monospace; }
   letter-spacing: 0.08em;
   margin-bottom: 0.5rem;
 }
-.work-link {
-  margin-top: 0.8rem;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-.work-card:hover .work-link { color: #fff; }
+
