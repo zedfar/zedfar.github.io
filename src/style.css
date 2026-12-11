@@ -281,3 +281,44 @@ h1, h2, h3, .mono { font-family: 'Fira Code', monospace; }
   .node { max-width: 100%; }
   .port-in.left-port, .port-in.right-port { left: 50%; top: -7px; }
 }
+
+/* Mind stack */
+.mind-intro {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+.mind-stack { list-style: none; padding: 0; margin: 0; }
+
+.mind-layer {
+  position: relative;
+  padding: 0 0 1.1rem 1rem;
+  margin-bottom: 1.1rem;
+  border-left: 2px solid rgba(180, 0, 255, 0.35);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+}
+.mind-layer:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.mind-layer:hover { border-left-color: var(--wire-purple); }
+
+.mind-layer .tech-label { display: block; margin-bottom: 0.35rem; }
+.mind-index { color: var(--wire-cyan); margin-right: 0.25rem; }
+
+.mind-line {
+  color: var(--text-main);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.mind-layer .pill { font-size: 0.72rem; padding: 0.2rem 0.6rem; }
+
+.mind-evidence {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
